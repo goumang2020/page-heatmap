@@ -1,5 +1,7 @@
 # page-heatmap
 
+[在线演示](https://goumang2020.github.io/page-heatmap/) · 点击旅行页面中的导航、按钮或目的地卡片，查看实时热斑与排行。可切换模拟数据、调整透明度或在桌面浏览器中切换手机布局。
+
 框架无关的 TypeScript 页面热力图展示层：把**调用方已聚合的元素数值**映射到 DOM，在独立 Canvas 覆盖层中绘制。默认使用 [simpleheat](https://github.com/mourner/simpleheat)，渲染器可替换。
 
 **2.0 是不兼容重写**，不再提供旧 `Adapter`、Vue 2 示例、子模块或任意 URL 代理。没有事件采集、存储、上报、后端、Worker 或 GPU 管线。
