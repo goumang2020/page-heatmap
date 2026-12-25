@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Page heatmap · page-heatmap</title>
+  <meta name="description" content="Try an interactive page heatmap with sample data and live click rankings.">
+  <link rel="icon" href="./demo/mark.svg">
+  <link rel="stylesheet" href="./demo/style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="mobile" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-6" stroke-width="3.5"/></symbol>
+  </svg>
+  <header><div class="wrap top">
+    <div class="brand"><img src="./demo/mark.svg" alt="">page-heatmap</div>
+    <button id="language" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+      <span></span>
+    </button>
+    <a href="https://github.com/goumang2020/page-heatmap/tree/rewrite/typescript-heatmap" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" class="github" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub
+    </a>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1 data-text="title"></h1><p data-text="intro"></p></div>
+      <button class="outline" id="reset"><svg><use href="#reset-icon"/></svg><span data-text="reset"></span></button>
+    </div>
+    <div class="workspace">
+      <section class="preview panel" data-label="preview">
+        <div class="toolbar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="url"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>roam.example</span>
+          <div class="devices" role="group" data-label="layout">
+            <button data-label="desktop" aria-pressed="true" id="wide"><svg><use href="#desktop"/></svg></button>
+            <button data-label="mobile" aria-pressed="false" id="narrow"><svg><use href="#mobile"/></svg></button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="site" tabindex="0" role="region" data-label="site">
+            <div class="nav">
+              <strong><svg viewBox="0 0 37 25"><path d="M1 22 13 3l6 10 6-8 11 17H1Z"/><path d="m8 22 6-9 6 9" stroke="white" stroke-width="2.5"/></svg>ROAM</strong>
+              <button data-key="places" data-text="places"></button><button data-key="guide" data-text="guide"></button>
+              <button data-key="saved" data-label="saved"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></button>
+            </div>
+            <div class="hero">
+              <small data-text="weekend"></small>
+              <h2 data-text="headline"></h2><p data-text="tagline"></p>
+              <button data-key="explore"><span data-text="explore"></span><svg><use href="#arrow"/></svg></button>
+            </div>
+            <div class="trips">
+              <div class="heading"><h3 data-text="featured"></h3><button data-key="all"><span data-text="all"></span><svg><use href="#arrow"/></svg></button></div>
+              <div class="cards">
+                <button data-key="dunes"><img src="./demo/dunes.svg" alt=""><span data-text="dunes"></span><span data-text="gansu"></span></button>
+                <button data-key="valley"><img src="./demo/valley.svg" alt=""><span data-text="valley"></span><span data-text="xinjiang"></span></button>
+                <button data-key="coast"><img src="./demo/coast.svg" alt=""><span data-text="coast"></span><span data-text="zhejiang"></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <section class="panel settings">
+          <h2><svg><use href="#sliders"/></svg><span data-text="settings"></span></h2>
+          <label class="line"><span data-text="show"></span><input type="checkbox" role="switch" checked id="visible"></label>
+          <label class="line" for="opacity"><span data-text="opacity"></span><output id="percent">75%</output></label>
+          <input id="opacity" type="range" min="0" max="100" step="1" value="75" data-label="slider">
+          <div class="legend"><span data-text="low"></span><i></i><span data-text="high"></span></div>
+        </section>
+        <section class="panel ranking">
+          <h2><svg><use href="#bars"/></svg><span data-text="ranking"></span><span class="live" data-text="live"></span></h2>
+          <div class="line total"><span data-text="total"></span><strong id="count"></strong></div>
+          <ol id="ranks"></ol>
+          <button id="shuffle"><span data-text="shuffle"></span><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg></button>
+        </section>
+      </aside>
+    </div>
+    <footer><span data-text="note"></span><a id="docs" href="?docs" target="_blank" rel="noopener" data-text="docs"></a></footer>
+  </main>
+  <div id="tip" hidden></div>
+  <div id="announce" class="sr" role="status"></div>
+  <script type="module" src="./demo/main.ts"></script>
+</body>
+</html>
