@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>页面热力图 · page-heatmap</title>
-  <meta name="description" content="体验 page-heatmap 的实时元素热力图，切换布局、调整透明度并查看点击排行。">
+  <title>Page heatmap · page-heatmap</title>
+  <meta name="description" content="Try an interactive page heatmap with sample data and live click rankings.">
   <link rel="icon" href="./assets/mark-D77Dnbjm.svg">
-  <script type="module" crossorigin src="./assets/index-D8679uty.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DC5X_GXa.css">
+  <script type="module" crossorigin src="./assets/index-C03wBe6t.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BMQ7-_RV.css">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -20,43 +20,47 @@
   </svg>
   <header><div class="wrap top">
     <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3e%3crect%20width='40'%20height='40'%20rx='12'%20fill='%23232735'/%3e%3ccircle%20cx='20'%20cy='20'%20r='14.5'%20fill='%23768cff'/%3e%3ccircle%20cx='20'%20cy='20'%20r='11'%20fill='%2375f2cf'/%3e%3ccircle%20cx='20'%20cy='20'%20r='8'%20fill='%23ffdc69'/%3e%3ccircle%20cx='20'%20cy='20'%20r='5'%20fill='%23ff5e3f'/%3e%3c/svg%3e" alt="">page-heatmap</div>
+    <button id="language" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+      <span></span>
+    </button>
     <a href="https://github.com/goumang2020/page-heatmap/tree/rewrite/typescript-heatmap" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" class="github" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub
     </a>
   </div></header>
   <main class="wrap">
     <div class="intro">
-      <div><h1>页面热力图</h1><p>点击示例页面中的元素，观察热斑和点击排行的变化。</p></div>
-      <button class="outline" id="reset"><svg><use href="#reset-icon"/></svg>重置示例</button>
+      <div><h1 data-text="title"></h1><p data-text="intro"></p></div>
+      <button class="outline" id="reset"><svg><use href="#reset-icon"/></svg><span data-text="reset"></span></button>
     </div>
     <div class="workspace">
-      <section class="preview panel" aria-label="旅行网站示例">
+      <section class="preview panel" data-label="preview">
         <div class="toolbar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="url"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>roam.example</span>
-          <div class="devices" role="group" aria-label="预览布局">
-            <button aria-label="桌面布局" title="桌面布局" aria-pressed="true" id="wide"><svg><use href="#desktop"/></svg></button>
-            <button aria-label="手机布局" title="手机布局" aria-pressed="false" id="narrow"><svg><use href="#mobile"/></svg></button>
+          <div class="devices" role="group" data-label="layout">
+            <button data-label="desktop" aria-pressed="true" id="wide"><svg><use href="#desktop"/></svg></button>
+            <button data-label="mobile" aria-pressed="false" id="narrow"><svg><use href="#mobile"/></svg></button>
           </div>
         </div>
         <div class="stage">
-          <div class="site" tabindex="0" role="region" aria-label="可点击的旅行页面">
+          <div class="site" tabindex="0" role="region" data-label="site">
             <div class="nav">
               <strong><svg viewBox="0 0 37 25"><path d="M1 22 13 3l6 10 6-8 11 17H1Z"/><path d="m8 22 6-9 6 9" stroke="white" stroke-width="2.5"/></svg>ROAM</strong>
-              <button data-key="places">目的地</button><button data-key="guide">旅行攻略</button>
-              <button data-key="saved" aria-label="收藏夹"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></button>
+              <button data-key="places" data-text="places"></button><button data-key="guide" data-text="guide"></button>
+              <button data-key="saved" data-label="saved"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></button>
             </div>
             <div class="hero">
-              <small>WEEKEND ESCAPES</small>
-              <h2>周末，去山野</h2><p>循着松林与湖泊，走进旷野深处。</p>
-              <button data-key="explore">探索路线<svg><use href="#arrow"/></svg></button>
+              <small data-text="weekend"></small>
+              <h2 data-text="headline"></h2><p data-text="tagline"></p>
+              <button data-key="explore"><span data-text="explore"></span><svg><use href="#arrow"/></svg></button>
             </div>
             <div class="trips">
-              <div class="heading"><h3>精选目的地</h3><button data-key="all">查看全部<svg><use href="#arrow"/></svg></button></div>
+              <div class="heading"><h3 data-text="featured"></h3><button data-key="all"><span data-text="all"></span><svg><use href="#arrow"/></svg></button></div>
               <div class="cards">
-                <button data-key="dunes"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20500%20270'%20preserveAspectRatio='xMidYMid%20slice'%3e%3cdefs%3e%3cfilter%20id='noise'%3e%3cfeTurbulence%20type='fractalNoise'%20baseFrequency='.53'%20numOctaves='3'%20stitchTiles='stitch'/%3e%3c/filter%3e%3clinearGradient%20id='sky'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%238fc8cc'/%3e%3cstop%20offset='1'%20stop-color='%23ffe5b5'/%3e%3c/linearGradient%3e%3clinearGradient%20id='lake'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23b3dfce'/%3e%3cstop%20offset='1'%20stop-color='%2334889d'/%3e%3c/linearGradient%3e%3cpath%20id='pine'%20d='M0%200-3%2011-1%2010-6%2020-3%2019-8%2030-4%2028-10%2040-5%2038-11%2051-1%2048V54H1V48L11%2051%205%2038%2010%2040%204%2028%208%2030%203%2019%206%2020%201%2010%203%2011Z'/%3e%3c/defs%3e%3crect%20width='500'%20height='270'%20fill='%23f8d4a6'/%3e%3ccircle%20cx='350'%20cy='94'%20r='52'%20fill='%23fff1bc'/%3e%3cpath%20fill='%23e9a863'%20d='M0%20162%20163%2091Q204%2086%20283%20125T500%2098V270H0Z'/%3e%3cpath%20fill='%23c97143'%20d='M0%20180Q88%20161%20163%2091%20153%20140%20321%20196L0%20222Z'/%3e%3cpath%20fill='%23fac382'%20d='M0%20206Q116%20161%20196%20174T396%20146L500%20134V270H0Z'/%3e%3cpath%20fill='%23d9763e'%20d='M0%20194Q181%20137%20290%20209L500%20141V270H0Z'/%3e%3cpath%20fill='%2398442d'%20d='M0%20194Q125%20162%20223%20220L273%20270H0Z'/%3e%3cpath%20fill='%23f1a456'%20d='M143%20270Q197%20233%20315%20199T500%20119V270Z'/%3e%3cpath%20fill='%23bd5833'%20d='M246%20270Q419%20213%20500%20119V270Z'/%3e%3cpath%20fill='none'%20stroke='%236a3924'%20stroke-width='3'%20d='m328%20181-2%2014m-20-9-2%2014m-22-8-2%2013'/%3e%3cg%20fill='%23583622'%3e%3ccircle%20cx='328'%20cy='180'%20r='3'/%3e%3ccircle%20cx='306'%20cy='185'%20r='3'/%3e%3ccircle%20cx='282'%20cy='191'%20r='3'/%3e%3c/g%3e%3crect%20width='100%25'%20height='100%25'%20filter='url(%23noise)'%20opacity='.12'%20style='mix-blend-mode:multiply'/%3e%3c/svg%3e" alt="">鸣沙山<span>甘肃 · 敦煌</span></button>
-                <button data-key="valley"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20500%20270'%20preserveAspectRatio='xMidYMid%20slice'%3e%3cdefs%3e%3cfilter%20id='noise'%3e%3cfeTurbulence%20type='fractalNoise'%20baseFrequency='.53'%20numOctaves='3'%20stitchTiles='stitch'/%3e%3c/filter%3e%3clinearGradient%20id='sky'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%238fc8cc'/%3e%3cstop%20offset='1'%20stop-color='%23ffe5b5'/%3e%3c/linearGradient%3e%3clinearGradient%20id='lake'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23b3dfce'/%3e%3cstop%20offset='1'%20stop-color='%2334889d'/%3e%3c/linearGradient%3e%3cpath%20id='pine'%20d='M0%200-3%2011-1%2010-6%2020-3%2019-8%2030-4%2028-10%2040-5%2038-11%2051-1%2048V54H1V48L11%2051%205%2038%2010%2040%204%2028%208%2030%203%2019%206%2020%201%2010%203%2011Z'/%3e%3c/defs%3e%3crect%20width='500'%20height='270'%20fill='url(%23sky)'/%3e%3cpath%20fill='%23538590'%20d='m0%20159%2073-91%2030%2024%2066-55%2062%2054%2040-28%2053%2044%2031-42%2034%2029%2026-33%2085%2076v64H0Z'/%3e%3cpath%20fill='%23f7f6df'%20d='m48%20100%2025-32%2030%2024%2066-55%2062%2054%2040-28%2053%2044-53-25-19%2025-6-8-24%207-50-46-42%2050%203-20-21%2019-39-27Z'/%3e%3cpath%20fill='%23387363'%20d='M0%2096Q95%20175%20260%20139T500%20106V270H0Z'/%3e%3cpath%20fill='%23b1c660'%20d='M0%20179Q108%20111%20256%20169T500%20155V270H0Z'/%3e%3cpath%20fill='%237faa4d'%20d='M0%20152Q221%20199%20310%20166T500%20118V270H0Z'/%3e%3cpath%20fill='%233a7250'%20d='M0%20144Q36%20199%20287%20224L500%20202V270H0Z'/%3e%3cpath%20fill='%23fcdb97'%20d='M397%20270Q411%20218%20265%20206T275%20172Q132%20197%20272%20211T352%20270Z'/%3e%3cg%20fill='%23154741'%3e%3cuse%20href='%23pine'%20transform='translate(80%2090)%20scale(2.5)'/%3e%3cuse%20href='%23pine'%20transform='translate(44%2069)%20scale(3.5)'/%3e%3cuse%20href='%23pine'%20transform='translate(117%20145)%20scale(1.5)'/%3e%3cuse%20href='%23pine'%20transform='translate(425%20115)%20scale(1.1)'/%3e%3cuse%20href='%23pine'%20transform='translate(454%2088)%20scale(1.6)'/%3e%3c/g%3e%3crect%20width='100%25'%20height='100%25'%20filter='url(%23noise)'%20opacity='.12'%20style='mix-blend-mode:multiply'/%3e%3c/svg%3e" alt="">那拉提草原<span>新疆 · 伊犁</span></button>
-                <button data-key="coast"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20500%20270'%20preserveAspectRatio='xMidYMid%20slice'%3e%3cdefs%3e%3cfilter%20id='noise'%3e%3cfeTurbulence%20type='fractalNoise'%20baseFrequency='.53'%20numOctaves='3'%20stitchTiles='stitch'/%3e%3c/filter%3e%3clinearGradient%20id='sky'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%238fc8cc'/%3e%3cstop%20offset='1'%20stop-color='%23ffe5b5'/%3e%3c/linearGradient%3e%3clinearGradient%20id='lake'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23b3dfce'/%3e%3cstop%20offset='1'%20stop-color='%2334889d'/%3e%3c/linearGradient%3e%3cpath%20id='pine'%20d='M0%200-3%2011-1%2010-6%2020-3%2019-8%2030-4%2028-10%2040-5%2038-11%2051-1%2048V54H1V48L11%2051%205%2038%2010%2040%204%2028%208%2030%203%2019%206%2020%201%2010%203%2011Z'/%3e%3c/defs%3e%3crect%20width='500'%20height='270'%20fill='url(%23sky)'/%3e%3cpath%20fill='%2354808f'%20d='M0%20124%2044%2091%2092%2080%20122%2096%20194%2087%20212%2094%20249%2091%20285%20124Z'/%3e%3crect%20width='500'%20y='117'%20height='153'%20fill='%23298eaa'/%3e%3cpath%20fill='%2375d9cd'%20d='M0%20189Q184%20130%20381%20157L500%20162V270H0Z'/%3e%3cpath%20fill='%23fffadf'%20d='M0%20224Q132%20138%20411%20162%20124%20151%2037%20244Z'/%3e%3cpath%20fill='%231b4b54'%20d='M500%2081%20378%20103%20363%20126%20325%20140%20295%20175%20372%20171%20391%20198%20500%20212Z'/%3e%3cpath%20fill='%23467c55'%20d='M500%2066%20373%2096%20349%20130%20316%20146%20417%20137%20500%20166Z'/%3e%3cpath%20fill='%23fff0ce'%20d='M383%20107%20388%2042H406L411%20104Z'/%3e%3cpath%20fill='%23d15841'%20d='M380%2044%20397%2031%20414%2044ZM386%2060H408V74H385Z'/%3e%3cpath%20fill='%23f7cb90'%20d='M0%20218Q60%20192%20112%20198L205%20270H0Z'/%3e%3cpath%20fill='%23254c42'%20d='M0%20137%2041%20150%2069%20188%20130%20205%20151%20232%20236%20270H0Z'/%3e%3cpath%20stroke='%23e1f7eb'%20fill='none'%20stroke-width='3'%20d='M200%20139h63m-181%2021h29m215%2067h73m-118%2014h33m-119-51h35m15%2015h46'/%3e%3crect%20width='100%25'%20height='100%25'%20filter='url(%23noise)'%20opacity='.12'%20style='mix-blend-mode:multiply'/%3e%3c/svg%3e" alt="">东极岛<span>浙江 · 舟山</span></button>
+                <button data-key="dunes"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20500%20270'%20preserveAspectRatio='xMidYMid%20slice'%3e%3cdefs%3e%3cfilter%20id='noise'%3e%3cfeTurbulence%20type='fractalNoise'%20baseFrequency='.53'%20numOctaves='3'%20stitchTiles='stitch'/%3e%3c/filter%3e%3clinearGradient%20id='sky'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%238fc8cc'/%3e%3cstop%20offset='1'%20stop-color='%23ffe5b5'/%3e%3c/linearGradient%3e%3clinearGradient%20id='lake'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23b3dfce'/%3e%3cstop%20offset='1'%20stop-color='%2334889d'/%3e%3c/linearGradient%3e%3cpath%20id='pine'%20d='M0%200-3%2011-1%2010-6%2020-3%2019-8%2030-4%2028-10%2040-5%2038-11%2051-1%2048V54H1V48L11%2051%205%2038%2010%2040%204%2028%208%2030%203%2019%206%2020%201%2010%203%2011Z'/%3e%3c/defs%3e%3crect%20width='500'%20height='270'%20fill='%23f8d4a6'/%3e%3ccircle%20cx='350'%20cy='94'%20r='52'%20fill='%23fff1bc'/%3e%3cpath%20fill='%23e9a863'%20d='M0%20162%20163%2091Q204%2086%20283%20125T500%2098V270H0Z'/%3e%3cpath%20fill='%23c97143'%20d='M0%20180Q88%20161%20163%2091%20153%20140%20321%20196L0%20222Z'/%3e%3cpath%20fill='%23fac382'%20d='M0%20206Q116%20161%20196%20174T396%20146L500%20134V270H0Z'/%3e%3cpath%20fill='%23d9763e'%20d='M0%20194Q181%20137%20290%20209L500%20141V270H0Z'/%3e%3cpath%20fill='%2398442d'%20d='M0%20194Q125%20162%20223%20220L273%20270H0Z'/%3e%3cpath%20fill='%23f1a456'%20d='M143%20270Q197%20233%20315%20199T500%20119V270Z'/%3e%3cpath%20fill='%23bd5833'%20d='M246%20270Q419%20213%20500%20119V270Z'/%3e%3cpath%20fill='none'%20stroke='%236a3924'%20stroke-width='3'%20d='m328%20181-2%2014m-20-9-2%2014m-22-8-2%2013'/%3e%3cg%20fill='%23583622'%3e%3ccircle%20cx='328'%20cy='180'%20r='3'/%3e%3ccircle%20cx='306'%20cy='185'%20r='3'/%3e%3ccircle%20cx='282'%20cy='191'%20r='3'/%3e%3c/g%3e%3crect%20width='100%25'%20height='100%25'%20filter='url(%23noise)'%20opacity='.12'%20style='mix-blend-mode:multiply'/%3e%3c/svg%3e" alt=""><span data-text="dunes"></span><span data-text="gansu"></span></button>
+                <button data-key="valley"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20500%20270'%20preserveAspectRatio='xMidYMid%20slice'%3e%3cdefs%3e%3cfilter%20id='noise'%3e%3cfeTurbulence%20type='fractalNoise'%20baseFrequency='.53'%20numOctaves='3'%20stitchTiles='stitch'/%3e%3c/filter%3e%3clinearGradient%20id='sky'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%238fc8cc'/%3e%3cstop%20offset='1'%20stop-color='%23ffe5b5'/%3e%3c/linearGradient%3e%3clinearGradient%20id='lake'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23b3dfce'/%3e%3cstop%20offset='1'%20stop-color='%2334889d'/%3e%3c/linearGradient%3e%3cpath%20id='pine'%20d='M0%200-3%2011-1%2010-6%2020-3%2019-8%2030-4%2028-10%2040-5%2038-11%2051-1%2048V54H1V48L11%2051%205%2038%2010%2040%204%2028%208%2030%203%2019%206%2020%201%2010%203%2011Z'/%3e%3c/defs%3e%3crect%20width='500'%20height='270'%20fill='url(%23sky)'/%3e%3cpath%20fill='%23538590'%20d='m0%20159%2073-91%2030%2024%2066-55%2062%2054%2040-28%2053%2044%2031-42%2034%2029%2026-33%2085%2076v64H0Z'/%3e%3cpath%20fill='%23f7f6df'%20d='m48%20100%2025-32%2030%2024%2066-55%2062%2054%2040-28%2053%2044-53-25-19%2025-6-8-24%207-50-46-42%2050%203-20-21%2019-39-27Z'/%3e%3cpath%20fill='%23387363'%20d='M0%2096Q95%20175%20260%20139T500%20106V270H0Z'/%3e%3cpath%20fill='%23b1c660'%20d='M0%20179Q108%20111%20256%20169T500%20155V270H0Z'/%3e%3cpath%20fill='%237faa4d'%20d='M0%20152Q221%20199%20310%20166T500%20118V270H0Z'/%3e%3cpath%20fill='%233a7250'%20d='M0%20144Q36%20199%20287%20224L500%20202V270H0Z'/%3e%3cpath%20fill='%23fcdb97'%20d='M397%20270Q411%20218%20265%20206T275%20172Q132%20197%20272%20211T352%20270Z'/%3e%3cg%20fill='%23154741'%3e%3cuse%20href='%23pine'%20transform='translate(80%2090)%20scale(2.5)'/%3e%3cuse%20href='%23pine'%20transform='translate(44%2069)%20scale(3.5)'/%3e%3cuse%20href='%23pine'%20transform='translate(117%20145)%20scale(1.5)'/%3e%3cuse%20href='%23pine'%20transform='translate(425%20115)%20scale(1.1)'/%3e%3cuse%20href='%23pine'%20transform='translate(454%2088)%20scale(1.6)'/%3e%3c/g%3e%3crect%20width='100%25'%20height='100%25'%20filter='url(%23noise)'%20opacity='.12'%20style='mix-blend-mode:multiply'/%3e%3c/svg%3e" alt=""><span data-text="valley"></span><span data-text="xinjiang"></span></button>
+                <button data-key="coast"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20500%20270'%20preserveAspectRatio='xMidYMid%20slice'%3e%3cdefs%3e%3cfilter%20id='noise'%3e%3cfeTurbulence%20type='fractalNoise'%20baseFrequency='.53'%20numOctaves='3'%20stitchTiles='stitch'/%3e%3c/filter%3e%3clinearGradient%20id='sky'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%238fc8cc'/%3e%3cstop%20offset='1'%20stop-color='%23ffe5b5'/%3e%3c/linearGradient%3e%3clinearGradient%20id='lake'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23b3dfce'/%3e%3cstop%20offset='1'%20stop-color='%2334889d'/%3e%3c/linearGradient%3e%3cpath%20id='pine'%20d='M0%200-3%2011-1%2010-6%2020-3%2019-8%2030-4%2028-10%2040-5%2038-11%2051-1%2048V54H1V48L11%2051%205%2038%2010%2040%204%2028%208%2030%203%2019%206%2020%201%2010%203%2011Z'/%3e%3c/defs%3e%3crect%20width='500'%20height='270'%20fill='url(%23sky)'/%3e%3cpath%20fill='%2354808f'%20d='M0%20124%2044%2091%2092%2080%20122%2096%20194%2087%20212%2094%20249%2091%20285%20124Z'/%3e%3crect%20width='500'%20y='117'%20height='153'%20fill='%23298eaa'/%3e%3cpath%20fill='%2375d9cd'%20d='M0%20189Q184%20130%20381%20157L500%20162V270H0Z'/%3e%3cpath%20fill='%23fffadf'%20d='M0%20224Q132%20138%20411%20162%20124%20151%2037%20244Z'/%3e%3cpath%20fill='%231b4b54'%20d='M500%2081%20378%20103%20363%20126%20325%20140%20295%20175%20372%20171%20391%20198%20500%20212Z'/%3e%3cpath%20fill='%23467c55'%20d='M500%2066%20373%2096%20349%20130%20316%20146%20417%20137%20500%20166Z'/%3e%3cpath%20fill='%23fff0ce'%20d='M383%20107%20388%2042H406L411%20104Z'/%3e%3cpath%20fill='%23d15841'%20d='M380%2044%20397%2031%20414%2044ZM386%2060H408V74H385Z'/%3e%3cpath%20fill='%23f7cb90'%20d='M0%20218Q60%20192%20112%20198L205%20270H0Z'/%3e%3cpath%20fill='%23254c42'%20d='M0%20137%2041%20150%2069%20188%20130%20205%20151%20232%20236%20270H0Z'/%3e%3cpath%20stroke='%23e1f7eb'%20fill='none'%20stroke-width='3'%20d='M200%20139h63m-181%2021h29m215%2067h73m-118%2014h33m-119-51h35m15%2015h46'/%3e%3crect%20width='100%25'%20height='100%25'%20filter='url(%23noise)'%20opacity='.12'%20style='mix-blend-mode:multiply'/%3e%3c/svg%3e" alt=""><span data-text="coast"></span><span data-text="zhejiang"></span></button>
               </div>
             </div>
           </div>
@@ -64,21 +68,21 @@
       </section>
       <aside>
         <section class="panel settings">
-          <h2><svg><use href="#sliders"/></svg>热力图设置</h2>
-          <label class="line">显示热力图<input type="checkbox" role="switch" checked id="visible"></label>
-          <label class="line" for="opacity">不透明度<output id="percent">75%</output></label>
-          <input id="opacity" type="range" min="0" max="100" step="1" value="75" aria-label="热力图不透明度">
-          <div class="legend">低<span></span>高</div>
+          <h2><svg><use href="#sliders"/></svg><span data-text="settings"></span></h2>
+          <label class="line"><span data-text="show"></span><input type="checkbox" role="switch" checked id="visible"></label>
+          <label class="line" for="opacity"><span data-text="opacity"></span><output id="percent">75%</output></label>
+          <input id="opacity" type="range" min="0" max="100" step="1" value="75" data-label="slider">
+          <div class="legend"><span data-text="low"></span><i></i><span data-text="high"></span></div>
         </section>
         <section class="panel ranking">
-          <h2><svg><use href="#bars"/></svg>点击排行<span class="live">实时</span></h2>
-          <div class="line total">总点击量<strong id="count"></strong></div>
+          <h2><svg><use href="#bars"/></svg><span data-text="ranking"></span><span class="live" data-text="live"></span></h2>
+          <div class="line total"><span data-text="total"></span><strong id="count"></strong></div>
           <ol id="ranks"></ol>
-          <button id="shuffle">切换模拟数据<svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg></button>
+          <button id="shuffle"><span data-text="shuffle"></span><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg></button>
         </section>
       </aside>
     </div>
-    <footer>初始值为模拟数据，你的点击仅在当前页面生效。<a href="https://github.com/goumang2020/page-heatmap/blob/rewrite/typescript-heatmap/README.md" target="_blank" rel="noopener">查看文档 ↗</a></footer>
+    <footer><span data-text="note"></span><a id="docs" href="?docs" target="_blank" rel="noopener" data-text="docs"></a></footer>
   </main>
   <div id="tip" hidden></div>
   <div id="announce" class="sr" role="status"></div>
