@@ -14,6 +14,10 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 header{border-bottom:1px solid var(--line);background:white}
 .top,.intro,.line,.toolbar,.heading,footer{justify-content:space-between}
 .top{height:69px}
+#language{margin-left:auto;padding:6px 11px;border-radius:8px;font-weight:500;gap:6px;margin-right:10px}
+#language:hover{background:#f1f2ff;color:var(--accent)}
+:lang(en).hero h2{letter-spacing:-1px}
+:lang(en).ranking li span{width:108px}
 .brand{font:bold 21px Arial,sans-serif;letter-spacing:-.8px;gap:10px}
 .brand img{width:34px}
 .github,.nav strong svg{fill:currentColor;stroke:none;width:21px;height:21px}
@@ -59,7 +63,7 @@ h1{font-size:30px;letter-spacing:-.8px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .cards button{display:block;text-align:left;font-weight:600;font-size:16px}
 .cards img{display:block;width:100%;aspect-ratio:1.95;object-fit:cover;border-radius:10px;margin-bottom:10px}
-.cards span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.cards span:last-child{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
 @container (max-width:520px){
  .nav{gap:15px;font-size:12px;height:60px}
  .nav strong{font-size:16px;gap:5px;letter-spacing:1px}
@@ -69,7 +73,7 @@ h1{font-size:30px;letter-spacing:-.8px}
  .cards{grid-template-columns:1fr}
  .cards button{display:grid;grid-template-columns:43% 1fr;align-items:end;column-gap:15px;font-size:15px}
  .cards img{grid-row:span 2;aspect-ratio:1.7;margin:0}
- .cards span{align-self:start}
+ .cards span:last-child{align-self:start}
  .heading h3{font-size:18px}
 }
 aside{display:flex;flex-direction:column;gap:18px}
@@ -84,7 +88,7 @@ aside h2 svg{color:var(--accent);width:19px;height:19px}
 output{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
 #opacity{display:block;margin:8px 0 14px;width:100%;height:17px;accent-color:var(--accent)}
 .legend{font-size:12px;color:var(--muted)}
-.legend span{height:7px;background:linear-gradient(90deg,#b4bcff,#3668ff,#00e5f3,#48ee68,#ffe62a,#ff2828);border-radius:4px;flex:1}
+.legend i{height:7px;background:linear-gradient(90deg,#b4bcff,#3668ff,#00e5f3,#48ee68,#ffe62a,#ff2828);border-radius:4px;flex:1}
 .ranking{flex:1;display:flex;flex-direction:column}
 .live{margin-left:auto;color:#138563;font-size:12px;font-weight:500;display:flex;align-items:center;gap:5px}
 .live:before{content:"";width:6px;height:6px;border-radius:50%;background:#21bc8c}
@@ -111,6 +115,8 @@ footer a{white-space:nowrap}
 @media(max-width:620px){
  .wrap{width:92%}
  .top{height:58px}
+ #language{padding:6px 3px;margin-right:3px}
+ .top a,.top button{font-size:13px;gap:4px}
  .brand{font-size:18px}
  .brand img{width:30px}
  .intro{display:grid;grid-template-columns:1fr auto;gap:6px}
@@ -124,4 +130,16 @@ footer a{white-space:nowrap}
  .toolbar{height:40px}
  .dots i{width:7px;height:7px}
  footer{font-size:12px}
+}
+@container (max-width:340px){
+ .nav{gap:9px;padding:0 4%}
+ .nav strong{font-size:14px;letter-spacing:0}
+ .hero p{font-size:12px}
+ .cards button{column-gap:10px;font-size:14px}
+ .cards span:last-child{font-size:12px}
+}
+@media(max-width:370px){
+ .top a{font-size:0;gap:0}
+ .brand{font-size:16px;gap:6px}
+ h1{font-size:21px}
 }

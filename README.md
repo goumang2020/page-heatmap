@@ -1,8 +1,16 @@
 # page-heatmap
 
-[在线演示](https://goumang2020.github.io/page-heatmap/) · 点击旅行页面中的导航、按钮或目的地卡片，查看实时热斑与排行。可切换模拟数据、调整透明度或在桌面浏览器中切换手机布局。
+**简体中文** · [English](./README.en.md) · [自动选择语言 / Auto](https://goumang2020.github.io/page-heatmap/?docs)
 
 框架无关的 TypeScript 页面热力图展示层：把**调用方已聚合的元素数值**映射到 DOM，在独立 Canvas 覆盖层中绘制。默认使用 [simpleheat](https://github.com/mourner/simpleheat)，渲染器可替换。
+
+**[打开在线演示](https://goumang2020.github.io/page-heatmap/)** · [中文版](https://goumang2020.github.io/page-heatmap/?lang=zh) · [English demo](https://goumang2020.github.io/page-heatmap/?lang=en)
+
+点击「探索路线」或任意目的地卡片，观察热斑和点击排行的变化。可以切换模拟数据、调整透明度，或在桌面浏览器里预览手机布局。示例中的点击数据只保留在当前页面。
+
+[![旅行页面的热力图演示，左侧显示按钮和卡片上的热斑，右侧显示透明度设置和点击排行](./docs/images/demo-zh.png)](https://goumang2020.github.io/page-heatmap/?lang=zh)
+
+演示站和上方的「自动选择语言」入口会按浏览器偏好顺序选择中文或英文，没有匹配时使用英文。演示站右上角可随时切换语言，当前点击数和设置会保留。
 
 **2.0 是不兼容重写**，不再提供旧 `Adapter`、Vue 2 示例、子模块或任意 URL 代理。没有事件采集、存储、上报、后端、Worker 或 GPU 管线。
 
@@ -134,7 +142,7 @@ interface Renderer {
 
 - 需要现代浏览器中的 Canvas 2D、`MutationObserver`、`ResizeObserver`、`requestAnimationFrame` 和 `matchMedia`；不提供 IE/旧浏览器 polyfill。模块可在 SSR 中导入，创建实例仍需要浏览器窗口。
 - 只查询普通 document DOM；不穿透 Shadow DOM，也不能访问跨源 iframe。多个选择器命中同一元素时仍是多个数据点。
-- 连续 CSS transform 动画、脚本直接修改 stylesheet/CSSOM、未改变已观察尺寸的布局移动或自定义状态，可能没有可观察事件：由调用方在动画帧或变化后调用 `refresh()`。不声称追踪每一种浏览器布局变化。
+- 连续 CSS transform 动画、脚本直接修改 stylesheet/CSSOM、未改变已观察尺寸的布局移动或 `:hover` 等状态变化，可能没有可观察事件。由调用方在动画帧或变化后调用 `refresh()`。不声称追踪每一种浏览器布局变化。
 - 普通轴向 overflow 裁剪受支持；旋转/clip-path/mask、root element transform、浏览器 top layer 和复杂移动端 pinch-zoom 不保证像素精确覆盖。body transform 不会移动覆盖层。
 - 页面的强制全局样式仍可能影响可视结果。覆盖层不是安全隔离容器。
 - simpleheat 绘制成本与视口 backing 像素面积相关，DPR 2 大约有 DPR 1 的四倍像素；大型视口/高 DPR 仍可能昂贵。事件驱动消除了空闲轮询，不等于每次绘制必然更快。
@@ -153,7 +161,7 @@ CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm run test:browser
 npm run check
 ```
 
-单测分别验证数据、模拟 DOM 的调度/生命周期和 Canvas 适配器；**模拟测试不能代替真实浏览器布局与像素验证**。完整浏览器脚本覆盖滚动、节点替换、遮挡、iframe、DPR、像素及多实例清理。
+单测分别验证数据、模拟 DOM 的调度/生命周期、Canvas 适配器和演示语言选择。**模拟测试不能代替真实浏览器布局与像素验证**。完整浏览器脚本覆盖滚动、节点替换、遮挡、iframe、DPR、像素及多实例清理。
 
 本次实际通过项和执行环境限制见 [VALIDATION.md](./VALIDATION.md)。同机对照实验与复现方式见 [benchmarks/README.md](./benchmarks/README.md)；未执行的浏览器测试或基准不计为通过，不使用旧 Mac 数值宣称 Linux 加速。
 

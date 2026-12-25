@@ -1,16 +1,24 @@
 import { CanvasRenderer, PageHeatmap, type HeatDatum } from '../src/index';
+import { copy, readmeUrl, resolveLanguage, type Language } from './language';
+
+const params = new URLSearchParams(location.search);
+function detectLanguage() {
+  return resolveLanguage(params.get('lang'), navigator.languages.length ? navigator.languages : [navigator.language]);
+}
+let language = detectLanguage();
+if (params.has('docs')) location.replace(readmeUrl(language));
 
 const get = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const items = [
-  ['explore', '探索路线', 98, 35, 57],
-  ['places', '目的地', 60, 88, 42],
-  ['guide', '旅行攻略', 32, 28, 95],
-  ['saved', '收藏夹', 18, 53, 39],
-  ['all', '查看全部', 44, 22, 61],
-  ['dunes', '鸣沙山', 54, 48, 76],
-  ['valley', '那拉提草原', 79, 56, 22],
-  ['coast', '东极岛', 39, 98, 51],
+  ['explore', 98, 35, 57],
+  ['places', 60, 88, 42],
+  ['guide', 32, 28, 95],
+  ['saved', 18, 53, 39],
+  ['all', 44, 22, 61],
+  ['dunes', 54, 48, 76],
+  ['valley', 79, 56, 22],
+  ['coast', 39, 98, 51],
 ] as const;
 const site = get('.site');
 const stage = get('.stage');
@@ -30,7 +38,29 @@ const map = new PageHeatmap({
 });
 
 function label(id: string) {
-  return items.find(item => item[0] === id)![1];
+  return copy[items.find(item => item[0] === id)![0]][language];
+}
+
+function translate(next: Language) {
+  language = next;
+  document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+  document.title = copy.title[language] + ' · page-heatmap';
+  get<HTMLMetaElement>('meta[name="description"]').content = copy.intro[language];
+  for (const element of document.querySelectorAll<HTMLElement>('[data-text]')) {
+    element.textContent = copy[element.dataset.text as keyof typeof copy][language];
+  }
+  for (const element of document.querySelectorAll<HTMLElement>('[data-label]')) {
+    const text = copy[element.dataset.label as keyof typeof copy][language];
+    element.setAttribute('aria-label', text);
+    if (element.matches('.devices button')) element.title = text;
+  }
+  const toggle = get('#language');
+  toggle.lang = language === 'zh' ? 'en' : 'zh-CN';
+  get('#language span').textContent = language === 'zh' ? 'English' : '中文';
+  get<HTMLAnchorElement>('#docs').href = readmeUrl(language);
+  get('#announce').textContent = '';
+  tip.hidden = true;
+  if (data.length) render();
 }
 
 function render() {
@@ -55,9 +85,9 @@ function render() {
 
 function loadPreset(index: number) {
   preset = index;
-  data = items.map(item => ({
-    id: item[0], selector: `[data-key="${item[0]}"]`,
-    value: [item[2], item[3], item[4]][index]!,
+  data = items.map(([id, ...values]) => ({
+    id, selector: `[data-key="${id}"]`,
+    value: values[index]!,
   }));
   render();
 }
@@ -79,7 +109,7 @@ function layout(compact: boolean) {
 function inspect(button: HTMLElement) {
   const item = data.find(entry => entry.id === button.dataset.key)!;
   const box = button.getBoundingClientRect();
-  tip.textContent = `${label(item.id)} · ${item.value} 次`;
+  tip.textContent = `${label(item.id)} · ${item.value} ${language === 'zh' ? '次' : 'clicks'}`;
   tip.hidden = false;
   tip.style.left = Math.max(6, Math.min(innerWidth - tip.offsetWidth - 6,
     box.left + (box.width - tip.offsetWidth) / 2)) + 'px';
@@ -107,7 +137,7 @@ get('#wide').addEventListener('click', () => layout(false), options);
 get('#narrow').addEventListener('click', () => layout(true), options);
 get('#shuffle').addEventListener('click', () => {
   loadPreset((preset + 1) % 3);
-  get('#announce').textContent = '已切换模拟数据，当前最热元素为' + get('#ranks span').textContent;
+  get('#announce').textContent = copy.changed[language] + get('#ranks span').textContent;
 }, options);
 get('#reset').addEventListener('click', () => {
   visible.checked = true;
@@ -115,10 +145,18 @@ get('#reset').addEventListener('click', () => {
   updateLayer();
   layout(false);
   loadPreset(0);
-  get('#announce').textContent = '已重置示例';
+  get('#announce').textContent = copy.restored[language];
 }, options);
+get('#language').addEventListener('click', () => {
+  const next = language === 'zh' ? 'en' : 'zh';
+  params.set('lang', next);
+  history.replaceState(history.state, '', '?' + params + location.hash);
+  translate(next);
+}, options);
+window.addEventListener('languagechange', () => translate(detectLanguage()), options);
 visible.addEventListener('change', updateLayer, options);
 opacity.addEventListener('input', updateLayer, options);
+translate(language);
 loadPreset(0);
 updateLayer();
 
